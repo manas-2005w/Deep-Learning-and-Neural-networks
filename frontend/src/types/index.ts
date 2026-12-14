@@ -1,0 +1,1 @@
+export type Paper={id:string;title:string;abstract:string;authors:string[];year?:number;venue?:string;doi?:string;url?:string;pdf_url?:string;source:string;citation_count?:number;keywords:string[];open_access:boolean;score?:number};

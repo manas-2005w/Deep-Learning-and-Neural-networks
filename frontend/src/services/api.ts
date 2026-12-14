@@ -1,0 +1,8 @@
+import {Paper} from '../types';
+const base='http://localhost:8000/api';
+export async function search(query:string, type='semantic'){const r=await fetch(`${base}/search?query=${encodeURIComponent(query)}&search_type=${type}&limit=12`);if(!r.ok)throw new Error(await r.text());return r.json() as Promise<{items:Paper[];total:number}>}
+export async function summarize(paper:Paper,mode='short'){const r=await fetch(`${base}/summarize`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paper,mode})});return r.json()}
+export async function save(paper:Paper){return fetch(`${base}/library/save`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paper})})}
+export async function library(){return (await fetch(`${base}/library`)).json()}
+export async function ask(question:string,paper_ids:string[],paper?:Paper,document_id?:string){const r=await fetch(`${base}/chat`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,paper_ids,paper,document_id})});if(!r.ok){let detail='The assistant could not reach the research service.';try{const body=await r.json();detail=body.detail||detail}catch{}throw new Error(detail)}return r.json()}
+export async function uploadPdf(file:File){const form=new FormData();form.append('file',file);const r=await fetch(`${base}/documents/upload`,{method:'POST',body:form});if(!r.ok){let detail='The PDF could not be processed.';try{const body=await r.json();detail=body.detail||detail}catch{}throw new Error(detail)}return r.json() as Promise<{document:{id:string;filename:string;pages:number;chunks:number}}>}

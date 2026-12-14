@@ -1,0 +1,14 @@
+flowchart LR
+  U[Researcher] --> F[React + Vite frontend]
+  F --> API[FastAPI REST API]
+  API --> OA[OpenAlex adapter]
+  API --> DB[(SQLite / PostgreSQL-compatible DB)]
+  OA --> N[Paper normalizer + deduplicator]
+  N --> E[Sentence Transformer embeddings]
+  E --> V[(Vector retrieval layer)]
+  V --> R[Semantic retrieval + keyword baseline]
+  R --> L[LLM provider adapter]
+  L --> C[Grounded response + source references]
+  UP[Accessible PDF / user upload] --> X[Text extraction + chunking]
+  X --> E
+  API --> C
